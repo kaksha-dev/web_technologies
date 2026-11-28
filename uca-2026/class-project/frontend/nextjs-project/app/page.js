@@ -3,21 +3,21 @@ import Link from "next/link";
 import { RenderProducts } from "./components/renderProducts";
 import { RenderProductsServer } from "./components/renderProductsServer";
 
-export default async function Home() {
+export default function Home() {
   // const [hostname, setHostname] = useState("");
   // useEffect(() => {
   //   console.log("Home page - Client side code", window?.location?.hostname);
   // });
   console.log("Home page - Server side code");
-  const productListAPIPromise = await fetch(
-    "http://localhost:5001/product/list",
-  );
+  // const productListAPIPromise = await fetch(
+  //   "http://localhost:5001/product/list",
+  // );
 
-  // create a custm promise wih internall make multiple calls and returns inly
-  const productListresponse = await productListAPIPromise.json();
-  const productList = productListresponse.data;
-  // console.log("productsListresponse is: ", productListresponse);
-  console.log("productList is: ", productList);
+  // // create a custm promise wih internall make multiple calls and returns inly
+  // const productListresponse = await productListAPIPromise.json();
+  // const productList = productListresponse.data;
+  // // console.log("productsListresponse is: ", productListresponse);
+  // console.log("productList is: ", productList);
 
   // useEffect(() => {
   //   console.log("setting hostname in useEffect");
@@ -45,12 +45,12 @@ export default async function Home() {
       <br />
       <p>Server side components</p>
       <div style={{backgroundColor: 'yellow'}}>
-        <RenderProductsServer productList={productList}></RenderProductsServer>
+        <RenderProductsServer></RenderProductsServer>
       </div>
-      {/* <div>{getSlotData()}</div>
+      {/* <div>{getSlotData()}</div> */}
       <div>
         <Link href="/dashboard">Go to Dashboard</Link>
-      </div> */}
+      </div>
     </div>
   );
 }

@@ -4,14 +4,8 @@ import RTable from "./rTable";
 
 export function RenderProducts() {
   const [productsList, setProductsList] = useState([]);
-  const [likes, setLikes] = useState(0);
-
-  let localLikes = 0;
-  const localLikesUsingRef = useRef(0);
-  const elementRefUsingRef = useRef({});
 
   useEffect(() => {
-    console.log("State Likes after incrementing", likes);
     setTimeout(() => {
       setProductsList([
         {
@@ -39,22 +33,6 @@ export function RenderProducts() {
   useMemo(() => {
     // generate value / compute the value depending on the defination of this function
   }, []);
-
-  function updateLocalVariableLikes() {
-    localLikes = localLikes + 1;
-    setLikes(likes + 1);
-    localLikesUsingRef.current = localLikesUsingRef.current + 1;
-    // console.log("State Likes after incrementing", likes);
-    console.log("Local Likes after incrementing", localLikes);
-    console.log(
-      "Local Likes using Ref after incrementing",
-      localLikesUsingRef.current,
-    );
-    console.log(
-      "elementRefUsingRef value is: ",
-      elementRefUsingRef.current.innerHTML,
-    );
-  }
 
   return (
     <>
