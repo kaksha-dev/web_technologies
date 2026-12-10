@@ -1,8 +1,11 @@
 import express from "express";
 import userRoute from "./routes/user.js";
-import productRoute from "./routes/product.js"
+import productRoute from "./routes/product.js";
+import "./config/dbConnection.js";
 
 const app = express();
+
+app.use(express.json());
 
 app.get(
   "/",

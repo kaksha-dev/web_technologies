@@ -6,8 +6,7 @@ export async function RenderProductsServer() {
   );
 
   // create a custm promise wih internall make multiple calls and returns inly
-  const productListresponse = await productListAPIPromise.json();
-  const productList = productListresponse.data;
+  const productList = await productListAPIPromise.json();
   // console.log("productsListresponse is: ", productListresponse);
   console.log("productList is: ", productList);
   return (
